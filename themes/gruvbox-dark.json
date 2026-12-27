@@ -1,0 +1,23 @@
+{
+  "name": "Gruvbox Dark",
+  "dark": true,
+  "font": "sans",
+  "corners": "round",
+  "colors": {
+    "bg": "#282828",
+    "panel": "#1d2021",
+    "surface": "#32302f",
+    "raise": "#3c3836",
+    "line": "#504945",
+    "text": "#ebdbb2",
+    "dim": "#a89984",
+    "accent": "#fe8019",
+    "on-accent": "#1d2021",
+    "user": "#4d3524",
+    "on-user": "#fbf1c7",
+    "em": "#fabd2f",
+    "danger": "#fb4934",
+    "ok": "#b8bb26",
+    "code": "#1b1d1e"
+  }
+}

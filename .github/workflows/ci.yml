@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check Python syntax
+        run: |
+          python3 -c '
+          import ast, pathlib
+          files = [p for p in pathlib.Path(".").rglob("*.py") if "data" not in p.parts]
+          for p in files:
+              ast.parse(p.read_text(encoding="utf-8"), filename=str(p))
+          print("ast.parse OK:", len(files), "files")
+          '
+
+      - name: Check JS ES module syntax
+        run: |
+          python3 -c '
+          import pathlib, subprocess, sys
+          files = sorted(
+              [p for p in pathlib.Path("web/js").glob("*.js") if p.name != "boot.js"]
+              + list(pathlib.Path("extras").rglob("*.js"))
+          )
+          for p in files:
+              r = subprocess.run(["node", "--input-type=module", "--check"], input=p.read_bytes(), capture_output=True)
+              if r.returncode != 0:
+                  print("JS syntax error in", p, "\n", r.stderr.decode("utf-8", "replace"), file=sys.stderr)
+                  sys.exit(1)
+          print("node --input-type=module --check OK:", len(files), "files")
+          '
+
+      - name: Validate community-tools bundles
+        run: |
+          python3 -c '
+          import ast, json, pathlib, subprocess, sys
+          comm = pathlib.Path("community-tools")
+          reg = json.loads((comm / "registry.json").read_text(encoding="utf-8"))
+          tools = reg["tools"]
+          assert len(tools) >= 1
+          for t in tools:
+              tid = t["id"]
+              b = json.loads((comm / t["file"]).read_text(encoding="utf-8"))
+              assert b["format"] == "l1oid-tool" and b["id"] == tid
+              for rel, txt in (b.get("files") or {}).items():
+                  if rel.endswith(".py"):
+                      ast.parse(txt, filename=f"{tid}/{rel}")
+                  elif rel.endswith(".js"):
+                      r = subprocess.run(["node", "--input-type=module", "--check"], input=txt.encode("utf-8"), capture_output=True)
+                      if r.returncode != 0:
+                          print("Bundle JS error in", t["file"], rel, r.stderr.decode("utf-8", "replace"), file=sys.stderr)
+                          sys.exit(1)
+          print("community-tools OK:", len(tools), "bundles")
+          '
+
+      - name: Run test suite (FakeOllama)
+        run: python3 -m unittest discover -s tests -v

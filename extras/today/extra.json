@@ -1,0 +1,8 @@
+{
+ "id": "today",
+ "label": "Today",
+ "icon": "tasks",
+ "order": 1,
+ "sidebar": true,
+ "blurb": "Your daily task list, later items, notes, and reminders."
+}

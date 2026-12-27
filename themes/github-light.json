@@ -1,0 +1,23 @@
+{
+  "name": "GitHub Light",
+  "dark": false,
+  "font": "sans",
+  "corners": "sharp",
+  "colors": {
+    "bg": "#ffffff",
+    "panel": "#f6f8fa",
+    "surface": "#f6f8fa",
+    "raise": "#eaeef2",
+    "line": "#d0d7de",
+    "text": "#1f2328",
+    "dim": "#656d76",
+    "accent": "#0969da",
+    "on-accent": "#ffffff",
+    "user": "#ddf4ff",
+    "on-user": "#0a3069",
+    "em": "#8250df",
+    "danger": "#cf222e",
+    "ok": "#1a7f37",
+    "code": "#f6f8fa"
+  }
+}

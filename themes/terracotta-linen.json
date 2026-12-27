@@ -1,0 +1,23 @@
+{
+  "name": "Terracotta Linen",
+  "dark": false,
+  "font": "serif",
+  "corners": "round",
+  "colors": {
+    "bg": "#f8f3ee",
+    "panel": "#efe7df",
+    "surface": "#fffcf9",
+    "raise": "#e6dbd0",
+    "line": "#d6c7b9",
+    "text": "#2b201b",
+    "dim": "#705d53",
+    "accent": "#be4f31",
+    "on-accent": "#ffffff",
+    "user": "#f2dcd2",
+    "on-user": "#361810",
+    "em": "#8f5d24",
+    "danger": "#b82d2d",
+    "ok": "#39754d",
+    "code": "#f0e8e0"
+  }
+}

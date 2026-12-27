@@ -1,0 +1,8 @@
+{
+  "id": "compare",
+  "label": "Compare",
+  "icon": "swap",
+  "order": 2,
+  "hub": true,
+  "blurb": "The same question to several models, side by side or blind: which suits you best."
+}

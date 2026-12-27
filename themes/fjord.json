@@ -1,0 +1,23 @@
+{
+  "name": "Fjord",
+  "dark": true,
+  "font": "sans",
+  "corners": "round",
+  "colors": {
+    "bg": "#0d131a",
+    "panel": "#090e13",
+    "surface": "#141d27",
+    "raise": "#1d2937",
+    "line": "#243242",
+    "text": "#e5edf5",
+    "dim": "#8296ab",
+    "accent": "#4cb3d4",
+    "on-accent": "#061820",
+    "user": "#172936",
+    "on-user": "#edf4fb",
+    "em": "#c4b0e0",
+    "danger": "#ef747a",
+    "ok": "#5cd1a4",
+    "code": "#080c11"
+  }
+}

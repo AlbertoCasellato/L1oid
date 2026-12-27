@@ -1,0 +1,23 @@
+{
+  "name": "Matcha",
+  "dark": false,
+  "font": "sans",
+  "corners": "round",
+  "colors": {
+    "bg": "#f4f7f2",
+    "panel": "#e8eee4",
+    "surface": "#ffffff",
+    "raise": "#dce5d6",
+    "line": "#c7d4bf",
+    "text": "#1e2b1d",
+    "dim": "#627560",
+    "accent": "#4c8246",
+    "on-accent": "#ffffff",
+    "user": "#d7e6cf",
+    "on-user": "#172416",
+    "em": "#8c6239",
+    "danger": "#c44536",
+    "ok": "#3a7d44",
+    "code": "#ebf0e8"
+  }
+}

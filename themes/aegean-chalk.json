@@ -1,0 +1,23 @@
+{
+  "name": "Aegean Chalk",
+  "dark": false,
+  "font": "sans",
+  "corners": "round",
+  "colors": {
+    "bg": "#f5f8f9",
+    "panel": "#eaf0f3",
+    "surface": "#ffffff",
+    "raise": "#dde7ec",
+    "line": "#c8d7df",
+    "text": "#14242e",
+    "dim": "#58707e",
+    "accent": "#0c7490",
+    "on-accent": "#ffffff",
+    "user": "#d8edf2",
+    "on-user": "#0e2b35",
+    "em": "#a65432",
+    "danger": "#c4383b",
+    "ok": "#1f7d57",
+    "code": "#ecf2f5"
+  }
+}

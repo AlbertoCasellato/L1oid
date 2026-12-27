@@ -1,0 +1,23 @@
+{
+  "name": "Alabaster Ink",
+  "dark": false,
+  "font": "serif",
+  "corners": "sharp",
+  "colors": {
+    "bg": "#f8f7f4",
+    "panel": "#f0eee9",
+    "surface": "#ffffff",
+    "raise": "#e6e3dc",
+    "line": "#d6d2c9",
+    "text": "#181818",
+    "dim": "#63615b",
+    "accent": "#232529",
+    "on-accent": "#ffffff",
+    "user": "#eae7e0",
+    "on-user": "#181818",
+    "em": "#8f4d2e",
+    "danger": "#b8332a",
+    "ok": "#2a7549",
+    "code": "#f1efe9"
+  }
+}

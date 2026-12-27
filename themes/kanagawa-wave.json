@@ -1,0 +1,23 @@
+{
+  "name": "Kanagawa Wave",
+  "dark": true,
+  "font": "serif",
+  "corners": "round",
+  "colors": {
+    "bg": "#1a1a22",
+    "panel": "#14141b",
+    "surface": "#23232e",
+    "raise": "#2c2c3a",
+    "line": "#3a3a4c",
+    "text": "#dcd7ba",
+    "dim": "#908c7a",
+    "accent": "#e46876",
+    "on-accent": "#1d0c10",
+    "user": "#2c2430",
+    "on-user": "#ece7ce",
+    "em": "#e6c384",
+    "danger": "#e82424",
+    "ok": "#7aa89f",
+    "code": "#121218"
+  }
+}

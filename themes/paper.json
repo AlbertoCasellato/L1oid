@@ -1,0 +1,23 @@
+{
+  "name": "Paper",
+  "dark": false,
+  "font": "serif",
+  "corners": "round",
+  "colors": {
+    "bg": "#f6f1e7",
+    "panel": "#ece4d4",
+    "surface": "#fffdf8",
+    "raise": "#e2d8c3",
+    "line": "#cfc3a9",
+    "text": "#2b241b",
+    "dim": "#6f6353",
+    "accent": "#8a5a2b",
+    "on-accent": "#fffdf8",
+    "user": "#ece0c8",
+    "on-user": "#2b241b",
+    "em": "#7a3e2b",
+    "danger": "#a33a2a",
+    "ok": "#4a7c3f",
+    "code": "#ece6d8"
+  }
+}

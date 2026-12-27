@@ -1,0 +1,10 @@
+{
+ "id": "radar",
+ "label": "Radar",
+ "icon": "rss",
+ "order": 3,
+ "sidebar": true,
+ "global": true,
+ "wide": true,
+ "blurb": "Calm daily feed reader with local AI briefings, deep article summaries, and saved reading list."
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Obsidian Brass",
+  "dark": true,
+  "font": "sans",
+  "corners": "sharp",
+  "colors": {
+    "bg": "#0f1012",
+    "panel": "#0a0b0d",
+    "surface": "#16181c",
+    "raise": "#1f2228",
+    "line": "#2a2d35",
+    "text": "#eceae4",
+    "dim": "#8e8d87",
+    "accent": "#d4a853",
+    "on-accent": "#161105",
+    "user": "#24211a",
+    "on-user": "#f4efe4",
+    "em": "#d8be89",
+    "danger": "#e36d6d",
+    "ok": "#6ec28f",
+    "code": "#090a0c"
+  }
+}

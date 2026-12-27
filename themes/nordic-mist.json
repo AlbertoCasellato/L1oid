@@ -1,0 +1,23 @@
+{
+  "name": "Nordic Mist",
+  "dark": false,
+  "font": "sans",
+  "corners": "round",
+  "colors": {
+    "bg": "#f2f5f7",
+    "panel": "#e6ecef",
+    "surface": "#fafcfd",
+    "raise": "#dbe3e8",
+    "line": "#c6d1d8",
+    "text": "#1b262f",
+    "dim": "#5a6b78",
+    "accent": "#34687d",
+    "on-accent": "#ffffff",
+    "user": "#d8e6ec",
+    "on-user": "#142832",
+    "em": "#586285",
+    "danger": "#bd3a42",
+    "ok": "#2c7a5b",
+    "code": "#e9eff2"
+  }
+}

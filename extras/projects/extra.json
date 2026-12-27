@@ -1,0 +1,9 @@
+{
+ "id": "projects",
+ "label": "Projects",
+ "icon": "book",
+ "order": 0,
+ "sidebar": true,
+ "top": true,
+ "fixed": true
+}

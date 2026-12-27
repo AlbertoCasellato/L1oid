@@ -1,0 +1,10 @@
+{
+ "id": "shield",
+ "label": "Privacy Shield",
+ "icon": "shield",
+ "order": 4,
+ "sidebar": true,
+ "global": true,
+ "wide": false,
+ "blurb": "Redact personal and business data locally before sending to cloud models, then restore it automatically."
+}

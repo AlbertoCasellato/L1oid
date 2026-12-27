@@ -1,0 +1,23 @@
+{
+  "name": "Catppuccin Latte",
+  "dark": false,
+  "font": "sans",
+  "corners": "round",
+  "colors": {
+    "bg": "#eff1f5",
+    "panel": "#e6e9ef",
+    "surface": "#ffffff",
+    "raise": "#dce0e8",
+    "line": "#ccd0da",
+    "text": "#4c4f69",
+    "dim": "#7c7f93",
+    "accent": "#8839ef",
+    "on-accent": "#ffffff",
+    "user": "#e3d6fa",
+    "on-user": "#3b2363",
+    "em": "#ea76cb",
+    "danger": "#d20f39",
+    "ok": "#40a02b",
+    "code": "#e6e9ef"
+  }
+}

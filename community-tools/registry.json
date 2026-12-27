@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "name": "L1øıd Community Tools",
+  "tools": [
+    {
+      "id": "folio",
+      "name": "Notebooks",
+      "icon": "feather",
+      "description": "Structured research notebooks: explore a topic, distill chapters, and export to HTML, EPUB, or LaTeX.",
+      "author": "L1øıd",
+      "tags": [
+        "research",
+        "writing"
+      ],
+      "has_server": true,
+      "file": "folio.l1oid-tool"
+    },
+    {
+      "id": "books",
+      "name": "Books",
+      "icon": "book",
+      "description": "Local EPUB/book reader with chapter navigation, reading Q&A, and optional Voice read-aloud.",
+      "author": "L1øıd",
+      "tags": [
+        "reading",
+        "epub"
+      ],
+      "has_server": true,
+      "file": "books.l1oid-tool"
+    },
+    {
+      "id": "transcribe",
+      "name": "Transcribe",
+      "icon": "mic",
+      "description": "Transcribe lectures, meetings, and voice notes locally with Whisper and generate summaries.",
+      "author": "L1øıd",
+      "tags": [
+        "audio",
+        "whisper"
+      ],
+      "has_server": true,
+      "file": "transcribe.l1oid-tool"
+    },
+    {
+      "id": "voice",
+      "name": "Voice",
+      "icon": "volume",
+      "description": "Offline dictation (faster-whisper) and natural read-aloud voices (Piper, Kokoro).",
+      "author": "L1øıd",
+      "tags": [
+        "audio",
+        "tts",
+        "stt"
+      ],
+      "has_server": true,
+      "file": "voice.l1oid-tool"
+    },
+    {
+      "id": "docs",
+      "name": "Documents",
+      "icon": "file",
+      "description": "Parse PDFs and office documents locally into Markdown, text, JSON, summaries, and Q&A.",
+      "author": "L1øıd",
+      "tags": [
+        "pdf",
+        "parsing"
+      ],
+      "has_server": true,
+      "file": "docs.l1oid-tool"
+    },
+    {
+      "id": "flows",
+      "name": "Flows",
+      "icon": "swap",
+      "description": "Visual multi-step AI workflows, reusable prompt chains, and standalone mini-apps.",
+      "author": "L1øıd",
+      "tags": [
+        "workflows",
+        "automation"
+      ],
+      "has_server": true,
+      "file": "flows.l1oid-tool"
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "icon": "cap",
+      "description": "Prepare fine-tuning datasets and LoRA training scripts for Kaggle or local GGUF export.",
+      "author": "L1øıd",
+      "tags": [
+        "training",
+        "fine-tune"
+      ],
+      "has_server": true,
+      "file": "forge.l1oid-tool"
+    },
+    {
+      "id": "knobs",
+      "name": "Knobs",
+      "icon": "sliders",
+      "description": "Steering vectors and activation sliders on top of llama.cpp models.",
+      "author": "L1øıd",
+      "tags": [
+        "interpretability",
+        "steering"
+      ],
+      "has_server": true,
+      "file": "knobs.l1oid-tool"
+    },
+    {
+      "id": "lab",
+      "name": "Lab",
+      "icon": "cpu",
+      "description": "Interactive PyTorch neural network sandbox with live layer shapes, training, and visualizations.",
+      "author": "L1øıd",
+      "tags": [
+        "pytorch",
+        "learning"
+      ],
+      "has_server": true,
+      "file": "lab.l1oid-tool"
+    },
+    {
+      "id": "pomodoro",
+      "name": "Focus Timer",
+      "icon": "clock",
+      "description": "Minimal zen Pomodoro timer (25/5/15 min) with WebAudio chime and session counter.",
+      "author": "L1øıd",
+      "tags": [
+        "focus",
+        "timer"
+      ],
+      "has_server": false,
+      "file": "pomodoro.l1oid-tool"
+    },
+    {
+      "id": "snippets",
+      "name": "Prompt Vault",
+      "icon": "spark",
+      "description": "Searchable library of reusable prompts with {{variable}} placeholders and 1-click copy.",
+      "author": "L1øıd",
+      "tags": [
+        "prompts",
+        "productivity"
+      ],
+      "has_server": false,
+      "file": "snippets.l1oid-tool"
+    },
+    {
+      "id": "scratchpad",
+      "name": "Markdown Pad",
+      "icon": "feather",
+      "description": "Calm split-view Markdown scratchpad with live preview, word count, and .md export.",
+      "author": "L1øıd",
+      "tags": [
+        "writing",
+        "markdown"
+      ],
+      "has_server": false,
+      "file": "scratchpad.l1oid-tool"
+    },
+    {
+      "id": "reel",
+      "name": "Reel",
+      "icon": "film",
+      "description": "Local video library and player with subtitle word lookup and resume support.",
+      "author": "L1øıd",
+      "tags": [
+        "video",
+        "media"
+      ],
+      "has_server": true,
+      "file": "reel.l1oid-tool"
+    },
+    {
+      "id": "vinyl",
+      "name": "Vinyl",
+      "icon": "music",
+      "description": "Local music library and persistent player with albums, playlists, lyrics, and visualizer.",
+      "author": "L1øıd",
+      "tags": [
+        "music",
+        "audio"
+      ],
+      "has_server": true,
+      "file": "vinyl.l1oid-tool"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Graphite Cobalt",
+  "dark": true,
+  "font": "sans",
+  "corners": "sharp",
+  "colors": {
+    "bg": "#121316",
+    "panel": "#0d0e11",
+    "surface": "#191b20",
+    "raise": "#22252c",
+    "line": "#2d313b",
+    "text": "#edf0f5",
+    "dim": "#878f9e",
+    "accent": "#5294ff",
+    "on-accent": "#091326",
+    "user": "#1a2538",
+    "on-user": "#eef3fc",
+    "em": "#98b8ff",
+    "danger": "#f06e75",
+    "ok": "#48c796",
+    "code": "#0b0c0e"
+  }
+}
