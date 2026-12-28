@@ -1,25 +1,34 @@
 # L1øıd
 
-A calm, private, zero-dependency local web UI for [Ollama](https://ollama.com).
+A **lightweight, private, zero-dependency** local web UI for [Ollama](https://ollama.com). It stays simple, runs smoothly on modest hardware, and gives you full control to change or expand it however you like.
 
-Pure Python standard library backend (`l1oid/`) + vanilla ES-module frontend (`web/`). No `pip install`, no Node build step, no telemetry — runs anywhere Python 3.8+ is installed (**Linux, macOS, Windows**).
+![L1øıd Overview](web/guide/slide-overview.png)
 
-![L1øıd Dark](web/guide/chat.webp)
+|                                                                                              |                                                                                                       |                                                                                                        |
+| :------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------: |
+| [![Lightweight by design](web/guide/slide-lightweight.png)](web/guide/slide-lightweight.png) | [![Built-in tool calling and expandable tools](web/guide/slide-tools.png)](web/guide/slide-tools.png) | [![Open codebase you can reshape with AI](web/guide/slide-hackable.png)](web/guide/slide-hackable.png) |
+|                                       **Lightweight**                                        |                                        **Tools & extensions**                                         |                                          **Editable with AI**                                          |
 
-## Highlights
+## What L1øıd offers
 
-- **Zero dependencies & cross-platform** — Runs directly with `python3 server.py` (or `python server.py` on Windows). Everything lives locally in `./data/`.
-- **Clean workspace** — **Projects** (shared instructions + local RAG with `[1]` citations) and **Models** (custom reusable assistants, Ollama management, and side-by-side **Compare**) are always at hand.
-- **L1øıd Modes** — Switch smoothly between **Fast · Deep · Cloud** routing, or pick any installed Ollama model or assistant directly.
-- **Built-in default tools**:
-  - **Today** — Daily task list, later backlog, quick notes, and `/remind` alerts.
-  - **Radar** — Stdlib-only RSS/Atom feed reader with auto-discovery, OPML import/export, deep article summaries, and AI daily briefings.
-  - **Privacy Shield** — Redacts emails, API keys, phone numbers, IBANs, tax IDs, paths, and custom terms locally before sending requests to cloud providers, then restores them automatically in the streamed reply.
-- **14 optional Community Tools** — Single-file `.l1oid-tool` bundles inside `community-tools/` (`Notebooks`, `Books`, `Transcribe`, `Voice`, `Documents`, `Flows`, `Forge`, `Knobs`, `Lab`, `Focus Timer`, `Prompt Vault`, `Markdown Pad`, `Reel`, `Vinyl`).
-- **20 curated themes** — **10 dark + 10 light**, with **L1øıd Dark** and **L1øıd Light** as the defaults, plus a 3-color custom theme builder.
-- **LAN & backups** — Optional `--lan` mode with password-protected accounts, HTTPS self-signed certs, and scheduled encrypted account backups.
+- **Cross-platform with zero dependencies:** Pure Python standard library (`l1oid/`) and vanilla ES modules (`web/`). No Docker, no `pip install`, no Node build step, and no telemetry. Everything stays inside a single local `./data/` folder on **Linux, macOS, and Windows**.
+- **Super lightweight:** Fast startup and low memory usage, designed to run comfortably even on older or modest laptops.
+- **Clean daily workspace:** Switch between **Fast, Deep, and Cloud** modes, or pick any local Ollama model or custom assistant. Organize context with **Projects** (shared instructions and local RAG with `[1]` citations), manage models in **Models**, and test replies side by side with **Compare**.
+- **Three built-in tools:**
+  - **Today:** A calm daily task list, later backlog, notes, and `/remind` alerts.
+  - **Radar:** A lightweight RSS/Atom feed reader with auto-discovery, OPML import/export, deep summaries, and AI daily briefings.
+  - **Privacy Shield:** Redacts sensitive details (emails, API keys, phone numbers, IBANs, tax IDs, paths, and custom terms) locally before optional cloud requests, then restores them in the reply.
+- **Built-in tool calling:** Ships with simple local tools inside chat (`calculate`, `current_time`, and `read_url`), ready to be expanded with your own.
+- **Use it from your smartphone:** Start with `--lan` to open L1øıd from your phone or another computer on your local network, protected with password accounts, optional self-signed HTTPS, and scheduled encrypted backups.
+- **Optional tools:** Ready-made optional extensions are included for extra workflows such as reading, audio and voice, documents, research, and notes. Install only what you need to keep the core minimal.
+- **20 curated themes:** 10 dark and 10 light themes (with **L1øıd Dark** and **L1øıd Light** as defaults), plus a 3-color custom theme builder.
 
-![L1øıd Light](web/guide/chat-light.webp)
+## Expand it or make it your own
+
+L1øıd is built so you are never stuck with someone else's design:
+
+- **Create your own tools (`.l1oid-tool`):** Every extension is a single JSON file, with no zip archives or complex SDK. Describe the tool you want, paste [`web/guide/tool-brief.md`](web/guide/tool-brief.md) into any AI model, and import the generated file.
+- **Edit the whole app with AI:** Because the codebase is small, readable, and has no build step, anyone can open this project folder in an AI coding assistant to fix bugs, tweak the interface, or add new features. Edit a file, refresh the browser, and you are done.
 
 ## Quick Start
 
@@ -30,13 +39,13 @@ git clone https://github.com/AlbertoCasellato/L1oid.git
 cd L1oid
 ```
 
-### Linux / macOS
+**Linux / macOS**
 ```sh
 python3 server.py
 # or: ./start.sh
 ```
 
-### Windows
+**Windows**
 ```bat
 python server.py
 :: or double-click start.bat
@@ -44,20 +53,19 @@ python server.py
 
 Your browser opens automatically at `http://localhost:4747`.
 
-### Common Flags
 ```sh
-python3 server.py --lan            # Reachable from phones/PCs on your network (password accounts only)
-python3 server.py --port 8080      # Custom port (or set L1OID_PORT)
-python3 server.py --no-browser     # Do not auto-open the browser
-python3 server.py --help           # All options
+python3 server.py --lan          # Reachable from your phone or other devices on your network
+python3 server.py --port 8080    # Custom port (or set L1OID_PORT)
+python3 server.py --no-browser   # Do not auto-open the browser
+python3 server.py --help         # All options
 ```
 
-## Installing Community Tools
+## Installing Optional Tools
 
-L1øıd keeps its core minimal. Optional cross-platform tools live in `community-tools/` as single-file JSON `.l1oid-tool` bundles:
+Optional tools live in `community-tools/` as single-file `.l1oid-tool` bundles:
 
-- **Pure JS/CSS tools** (`Focus Timer`, `Prompt Vault`, `Markdown Pad`): install directly from **Settings → Workspace → Tools & extensions**.
-- **Tools with a Python backend** (`Notebooks`, `Books`, `Transcribe`, `Voice`, `Documents`, `Flows`, `Forge`, `Knobs`, `Lab`, `Reel`, `Vinyl`):
+- **Pure JS/CSS tools:** Install directly from **Settings → Workspace → Tools & extensions**.
+- **Tools with a Python backend** (or copy any `.l1oid-tool` file into `data/tools/` and restart L1øıd):
   ```sh
   # Linux / macOS
   python3 cli.py install community-tools/<name>.l1oid-tool
@@ -65,29 +73,18 @@ L1øıd keeps its core minimal. Optional cross-platform tools live in `community
   # Windows
   python cli.py install community-tools/<name>.l1oid-tool
   ```
-  You can also drop any `.l1oid-tool` file into `data/tools/` and restart L1øıd.
 
-## Architecture
+## Project Layout
 
 ```text
 server.py           Slim entry point
 l1oid/              Zero-dependency Python stdlib package
-  config.py         Constants, CalVer version, OS helpers, route registry
-  db.py             SQLite schema (l1oid.db), auth hashing, file storage & GC
-  ollama.py         Ollama HTTP client, pooling, capabilities, warm-up
-  cloud.py          Optional cloud providers & encrypted vault storage
-  personas.py       Assistants, message formatting, prompt composition
-  http.py           HTTP/1.1 handler, static server, themes, PDF, SSRF-safe reader
-  extras.py         Built-in extras loader & .l1oid-tool bundle manager
-  chat.py           Streaming generation, auto-router, local tools, export/import
-  routes.py         Core REST API routes
-  runtime.py        TLS helper, LAN binding, CLI startup
-web/                Vanilla ES-module frontend + curated guide & screenshots
-extras/             Built-in sections & default tools (projects, compare, today, radar, shield)
-community-tools/    14 optional cross-platform .l1oid-tool bundles + registry.json
-themes/             18 theme JSON files (+ built-in l1oid-dark & l1oid-light)
-starter-models/     7 starter assistant presets
-tests/              End-to-end & unit test suite (FakeOllama, zero external deps)
+web/                Vanilla ES modules (no build step), guide, and images
+extras/             Built-in sections and default tools (projects, compare, today, radar, shield)
+community-tools/    Optional .l1oid-tool bundles and registry.json
+themes/             18 theme JSON files (+ built-in l1oid-dark and l1oid-light)
+starter-models/     Starter assistant presets
+tests/              End-to-end test suite (FakeOllama, zero external deps)
 ```
 
 ## Running Tests
@@ -98,4 +95,4 @@ python3 -m unittest discover -s tests -v
 
 ## License
 
-[MIT](LICENSE) — see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for bundled fonts, KaTeX, and dataset attributions.
+[MIT](LICENSE). See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for bundled fonts, KaTeX, and dataset attributions.

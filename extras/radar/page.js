@@ -256,7 +256,7 @@ export function render(body, c) {
   }
 
   function renderControls() {
-    if (!st.sources.length && !st.loading) {
+    if (!st.sources.length) {
       clear(controlsBox);
       return;
     }
@@ -406,7 +406,7 @@ export function render(body, c) {
   }
 
   function renderDigest() {
-    if (!st.sources.length && !st.loading) {
+    if (!st.sources.length) {
       clear(digestBox);
       return;
     }
@@ -818,6 +818,10 @@ export function render(body, c) {
   }
 
   function renderFeed() {
+    if (st.loading && !st.sources.length) {
+      clear(feedBox);
+      return;
+    }
     if (st.loading || (st.refreshing && !st.items.length)) {
       renderSkeletons();
       return;

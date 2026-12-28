@@ -838,8 +838,8 @@ def api_warm(h):
         req["messages"] = msgs
     else:
         raise ApiError(400, "Nothing to get ready.")
-    if is_cloud(req["model"]):
-        return h.send_json({"ok": False})  # nothing to load for a cloud model, and no request spent on it
+    if not req["model"] or req["model"] == AUTO_MODEL or is_cloud(req["model"]):
+        return h.send_json({"ok": False})  # nothing to warm for auto-routed or cloud models
     req["stream"] = False
     req["options"] = dict(req.get("options") or {}, num_predict=1)
     sig = hashlib.sha1(json.dumps([req["model"], req["messages"]], sort_keys=True).encode()).hexdigest()

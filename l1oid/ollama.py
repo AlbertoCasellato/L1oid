@@ -112,6 +112,8 @@ ONE_LOCK = threading.Lock()
 
 def only_model(model):
     """Unloads every model Ollama holds except `model`, so that two never share the memory of a small computer."""
+    if not model or model == "auto":
+        return
     with ONE_LOCK:
         try:
             status, data = ollama_json("GET", "/api/ps", timeout=3)
@@ -121,7 +123,7 @@ def only_model(model):
         for name in names:
             if re.search(r"embed|bge|minilm|e5-|nomic", name or "", re.I):
                 continue  # an embedding model (a project reading by meaning) is small: reloading it at every message would cost more
-            if name and name not in (model, model + ":latest") and name.replace(":latest", "") != model:
+            if name and name.lower() not in (model.lower(), model.lower() + ":latest") and name.lower().replace(":latest", "") != model.lower():
                 try:
                     ollama_json("POST", "/api/generate", {"model": name, "keep_alive": 0}, timeout=60)
                 except (OSError, http.client.HTTPException, ValueError):
@@ -385,7 +387,10 @@ def reading_estimate(model, messages, seen=None, loaded=None):
     sp = reading_speed(model)
     if loaded is None:
         names = loaded_models()
-        loaded = names is None or model in names or (model + ":latest") in names
+        loaded = names is None or any(
+            (n or "").lower() in (model.lower(), model.lower() + ":latest") or (n or "").lower().replace(":latest", "") == model.lower()
+            for n in names
+        )
     text = prompt_text(messages)
     seen = SEEN.get(model, "") if seen is None else seen
     same = len(os.path.commonprefix([seen, text])) if (seen and loaded) else 0
